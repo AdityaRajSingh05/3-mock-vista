@@ -1,69 +1,37 @@
 {
   "users": [
     {
-      "username": "admin",
-      "password": "admin123",
-      "userId": "admin",
-      "firstName": "quickbyte",
-      "lastName": "genc",
-      "role": "Admin",
-      "email": "quickbytegenc@cognizant.com",
-      "phone": "7567171234"
+      "id": 1,
+      "username": "ayush_steward",
+      "email": "enzo@ferrari.it",
+      "password_hash": "$2a$12MockHashSteward",
+      "first_name": "Enzo",
+      "last_name": "Ferrari",
+      "status": "Active",
+      "created_at": "2026-01-05 20:27:18",
+      "updated_at": "2026-01-05 22:27:18"
     },
     {
-      "username": "customer",
-      "password": "customer123",
-      "userId": "customer",
-      "firstName": "quickbyte",
-      "lastName": "genc",
-      "role": "customer",
-      "email": "customer@cognizant.com",
-      "phone": "6567171234",
-      "id": "2"
+      "id": 2,
+      "username": "niraj_admin",
+      "email": "marco@ferrari.it",
+      "password_hash": "$2a$12MockHashAdmin",
+      "first_name": "Marko",
+      "last_name": "SysAdmin",
+      "status": "Active",
+      "created_at": "2026-01-05 20:27:18",
+      "updated_at": "2026-01-05 22:27:18"
     },
     {
-      "username": "customer1",
-      "password": "customer123",
-      "userId": "customer1",
-      "firstName": "quickbyte",
-      "lastName": "genc",
-      "role": "customer",
-      "email": "customer@cognizant.com",
-      "phone": "2567171234",
-      "id": "3"
-    },
-    {
-      "username": "user",
-      "password": "user123",
-      "userId": "user",
-      "firstName": "quickbyte",
-      "lastName": "genc",
-      "role": "user",
-      "email": "customer@cognizant.com",
-      "phone": "2567171234",
-      "id": "4"
-    },
-    {
-      "username": "demouser",
-      "password": "demouser123",
-      "userId": "demouser",
-      "firstName": "quickbyte",
-      "lastName": "genc",
-      "role": "customer",
-      "email": "demouser@cognizant.com",
-      "phone": "3567171234",
-      "id": "5"
-    },
-    {
-      "username": "crusiemate",
-      "password": "genc123",
-      "userId": "genuser",
-      "firstName": "crusiemate",
-      "lastName": "user",
-      "role": "customer",
-      "email": "crusiemate@cognizant.com",
-      "phone": "3567171234",
-      "id": "6"
+      "id": 3,
+      "username": "ram_analyst",
+      "email": "julia@ferrari.it",
+      "password_hash": "$2a$12MockHashAdmin",
+      "first_name": "Julia",
+      "last_name": "DataScientist",
+      "status": "Active",
+      "created_at": "2026-01-05 20:27:18",
+      "updated_at": "2026-01-05 22:27:18"
     }
   ]
 }

@@ -1,0 +1,28 @@
+{
+    "lineage": [
+        {
+            "id": 1,
+            "upstream_dataset_id": 1,
+            "downstream_dataset_id": 2,
+            "owner_unit_id": 3,
+            "transformation_logic": "Ingest CSV leads into Master JSON",
+            "created_at": "2026-01-05 20:27:18"
+        },
+        {
+            "id": 2,
+            "upstream_dataset_id": 2,
+            "downstream_dataset_id": 3,
+            "owner_unit_id": 4,
+            "transformation_logic": "CRM -> Marketing XLS Export",
+            "created_at": "2026-01-05 20:27:18"
+        },
+        {
+            "id": 3,
+            "upstream_dataset_id": 2,
+            "downstream_dataset_id": 4,
+            "owner_unit_id": 5,
+            "transformation_logic": "CRM -> Promotions Voucher Pool",
+            "created_at": "2026-01-05 20:27:18"
+        }
+    ]
+}

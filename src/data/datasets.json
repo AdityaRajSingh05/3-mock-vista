@@ -1,0 +1,121 @@
+{
+  "datasets": [
+    {
+      "id": 1,
+      "name": "external_leads_feed",
+      "fqn": "ferrari.sourcing.raw_leads",
+      "source_type": "CSV",
+      "owner_unit_id": 2,
+      "operator_id": 1,
+      "classification": "SENSITIVE",
+      "description": "Raw partner leads.",
+      "metadata": {
+        "description": "Raw partner leads.",
+        "tags": {
+          "stage": "raw",
+          "domain": "sourcing"
+        },
+        "validation_rules": {
+          "email": [
+            {
+              "rule": "REGEX",
+              "args": {
+                "pattern": "^.+@.+\\..+$"
+              }
+            }
+          ]
+        },
+        "version_id": 1,
+        "created_at": "2026-01-05T20:27:18Z",
+        "updated_at": "2026-01-05T20:27:18Z"
+      }
+    },
+    {
+      "id": 2,
+      "name": "central_customer_360",
+      "fqn": "ferrari.crm.master_profile",
+      "source_type": "JSON",
+      "owner_unit_id": 3,
+      "operator_id": 1,
+      "classification": "CONFIDENTIAL",
+      "description": "Unified CRM Golden Record.",
+      "metadata": {
+        "description": "Unified CRM Golden Record.",
+        "tags": {
+          "stage": "refined",
+          "domain": "crm"
+        },
+        "validation_rules": {
+          "customer_id": [
+            {
+              "rule": "NOT_NULL",
+              "args": {}
+            },
+            {
+              "rule": "UNIQUE",
+              "args": {}
+            }
+          ]
+        },
+        "version_id": 1,
+        "created_at": "2026-01-05T20:27:18Z",
+        "updated_at": "2026-01-05T20:27:18Z"
+      }
+    },
+    {
+      "id": 3,
+      "name": "mkt_segment_export",
+      "fqn": "ferrari.marketing.campaign_list",
+      "source_type": "XLS",
+      "owner_unit_id": 4,
+      "operator_id": 1,
+      "classification": "INTERNAL",
+      "description": "Campaign targets.",
+      "metadata": {
+        "description": "Campaign targets.",
+        "tags": {
+          "stage": "output",
+          "domain": "marketing"
+        },
+        "validation_rules": {},
+        "version_id": 1,
+        "created_at": "2026-01-05T20:27:18Z",
+        "updated_at": "2026-01-05T20:27:18Z"
+      }
+    },
+    {
+      "id": 4,
+      "name": "promo_reward_catalog",
+      "fqn": "ferrari.promotions.offer_vouchers",
+      "source_type": "JSON",
+      "owner_unit_id": 5,
+      "operator_id": 1,
+      "classification": "CONFIDENTIAL",
+      "description": "Voucher metadata.",
+      "metadata": {
+        "description": "Voucher metadata.",
+        "tags": {
+          "stage": "output",
+          "domain": "promotions"
+        },
+        "validation_rules": {
+          "voucher_code": [
+            {
+              "rule": "UNIQUE",
+              "args": {}
+            },
+            {
+              "rule": "REGEX",
+              "args": {
+                "pattern": "^[A-Z0-9_-]{6,20}$"
+              }
+            }
+          ]
+        },
+        "version_id": 1,
+        "created_at": "2026-01-05T20:27:18Z",
+        "updated_at": "2026-01-05T20:27:18Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+    "governance_policy": [
+        {
+            "id": 1,
+            "dataset_id": 1,
+            "policy_type": "RETENTION",
+            "status": "ACTIVE",
+            "last_reviewed": "2025-11-20",
+            "description": "Raw lead PII retention (90 days)",
+            "created_at": "2026-01-05 20:27:18"
+        },
+        {
+            "id": 2,
+            "dataset_id": 2,
+            "policy_type": "MASKING",
+            "status": "ACTIVE",
+            "last_reviewed": "2025-10-15",
+            "description": "CRM PII Masking",
+            "created_at": "2026-01-05 20:27:18"
+        },
+        {
+            "id": 3,
+            "dataset_id": 4,
+            "policy_type": "RETENTION",
+            "status": "VIOLATED",
+            "last_reviewed": "2025-12-28",
+            "description": "Stale voucher records detected",
+            "created_at": "2026-01-05 20:27:18"
+        }
+    ]
+}

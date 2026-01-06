@@ -1,0 +1,20 @@
+{   
+    "quality_batch_job": [
+        {
+            "id": 1,
+            "dataset_id": 1,
+            "status": "COMPLETED",
+            "data_file_path": "/data/sourcing/leads_dec_29.csv",
+            "started_at": "2026-01-05 20:27:18",
+            "completed_at": "2026-01-05 20:27:18"
+        },
+        {
+            "id": 2,
+            "dataset_id": 4,
+            "status": "FAILED",
+            "data_file_path": "/data/promo/vouchers_dec_29.json",
+            "started_at": "2026-01-05 20:27:18",
+            "completed_at": null
+        }
+    ]
+}
