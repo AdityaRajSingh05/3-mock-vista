@@ -1,0 +1,236 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "ayush_steward",
+      "email": "enzo@ferrari.it",
+      "password": "enzo@123",
+      "first_name": "Enzo",
+      "last_name": "Ferrari",
+      "status": "Active",
+      "created_at": "2026-01-05 20:27:18",
+      "updated_at": "2026-01-05 22:27:18",
+      "role": "Steward"
+    },
+    {
+      "id": 2,
+      "username": "niraj_admin",
+      "email": "marco@ferrari.it",
+      "password": "marco@123",
+      "first_name": "Marko",
+      "last_name": "SysAdmin",
+      "status": "Active",
+      "created_at": "2026-01-05 20:27:18",
+      "updated_at": "2026-01-05 22:27:18",
+      "role": "Admin"
+    },
+    {
+      "id": 3,
+      "username": "ram_analyst",
+      "email": "julia@ferrari.it",
+      "password": "julie@123",
+      "first_name": "Julia",
+      "last_name": "DataScientist",
+      "status": "Active",
+      "created_at": "2026-01-05 20:27:18",
+      "updated_at": "2026-01-05 22:27:18",
+      "role": "Analyst"
+    }
+  ],
+  "datasets": [
+    {
+      "id": 1,
+      "name": "external_leads_feed",
+      "fqn": "ferrari.sales.external_leads_feed",
+      "source_type": "S3",
+      "owner_unit_id": 1,
+      "operator_id": 1,
+      "classification": "INTERNAL",
+      "description": "Raw leads coming from third-party vendors via S3 bucket drops.",
+      "metadata": {
+        "description": "Raw leads coming from third-party vendors via S3 bucket drops.",
+        "tags": {
+          "domain": "Sales",
+          "upstreams": [
+            "AWS S3 Bucket",
+            "Vendor API"
+          ],
+          "downstreams": [
+            "Sales Warehouse",
+            "Tableau Dashboard"
+          ]
+        },
+        "validation_rules": {
+          "email": [
+            {
+              "rule": "REGEX",
+              "args": {
+                "pattern": "^[^@]+@[^@]+\\.[^@]+$"
+              }
+            }
+          ]
+        },
+        "governance": {
+          "policy": "GDPR",
+          "retention_period": "12m 0d",
+          "is_masked": false
+        },
+        "version_id": 1,
+        "created_at": "2026-01-10T10:00:00.000Z",
+        "updated_at": "2026-01-10T10:00:00.000Z"
+      }
+    },
+    {
+      "id": 2,
+      "name": "central_customer_360",
+      "fqn": "ferrari.crm.central_customer_360",
+      "source_type": "Postgres",
+      "owner_unit_id": 2,
+      "operator_id": 1,
+      "classification": "CONFIDENTIAL",
+      "description": "Unified view of customer data merged from CRM and ERP systems.",
+      "metadata": {
+        "description": "Unified view of customer data merged from CRM and ERP systems.",
+        "tags": {
+          "domain": "CRM",
+          "upstreams": [
+            "Salesforce CRM",
+            "SAP ERP"
+          ],
+          "downstreams": [
+            "Marketing Campaign Tool",
+            "Executive Reports"
+          ]
+        },
+        "validation_rules": {
+          "customer_id": [
+            {
+              "rule": "UNIQUE",
+              "args": {}
+            },
+            {
+              "rule": "NOT_NULL",
+              "args": {}
+            }
+          ]
+        },
+        "governance": {
+          "policy": "ISO",
+          "retention_period": "36m 0d",
+          "is_masked": true
+        },
+        "version_id": 1,
+        "created_at": "2026-01-12T14:30:00.000Z",
+        "updated_at": "2026-01-12T14:30:00.000Z"
+      }
+    },
+    {
+      "id": 3,
+      "name": "manufacturing_logs_raw",
+      "fqn": "ferrari.production.manufacturing_logs_raw",
+      "source_type": "JSON",
+      "owner_unit_id": 1,
+      "operator_id": 2,
+      "classification": "SENSITIVE",
+      "description": "IoT sensor logs from the assembly line.",
+      "metadata": {
+        "description": "IoT sensor logs from the assembly line.",
+        "tags": {
+          "domain": "Production",
+          "upstreams": [
+            "Assembly Line IoT Hub"
+          ],
+          "downstreams": [
+            "Predictive Maintenance Model"
+          ]
+        },
+        "validation_rules": {},
+        "governance": {
+          "policy": "INTERNAL",
+          "retention_period": "6m 0d",
+          "is_masked": false
+        },
+        "version_id": 1,
+        "created_at": "2026-01-14T09:15:00.000Z",
+        "updated_at": "2026-01-14T09:15:00.000Z"
+      }
+    },
+    {
+      "name": "external_sales",
+      "fqn": "ferrari.sales.external_sales",
+      "source_type": "JSON",
+      "owner_unit_id": 1,
+      "operator_id": 1,
+      "classification": "PUBLIC",
+      "description": "",
+      "metadata": {
+        "description": "",
+        "tags": {
+          "domain": "Sales",
+          "upstreams": [
+            "CRM"
+          ],
+          "downstreams": [
+            "SALES"
+          ]
+        },
+        "validation_rules": {
+          "EMAIL": [
+            {
+              "rule": "NOT_NULL",
+              "args": {}
+            }
+          ]
+        },
+        "governance": {
+          "policy": "GDPR",
+          "retention_period": "10m d",
+          "is_masked": false
+        },
+        "version_id": 1,
+        "created_at": "2026-01-19T05:23:20.844Z",
+        "updated_at": "2026-01-19T05:23:20.844Z"
+      },
+      "id": 4
+    },
+    {
+      "name": "promo_reward_catalog",
+      "fqn": "ferrari.sales.promo_reward_catalog",
+      "source_type": "XLS",
+      "owner_unit_id": 1,
+      "operator_id": 1,
+      "classification": "PUBLIC",
+      "description": "",
+      "metadata": {
+        "description": "",
+        "tags": {
+          "domain": "sales",
+          "upstreams": [
+            "sales"
+          ],
+          "downstreams": [
+            "voucher"
+          ]
+        },
+        "validation_rules": {
+          "email": [
+            {
+              "rule": "NOT_NULL",
+              "args": {}
+            }
+          ]
+        },
+        "governance": {
+          "policy": "GDPR",
+          "retention_period": "2m d",
+          "is_masked": false
+        },
+        "version_id": 1,
+        "created_at": "2026-01-19T05:27:32.377Z",
+        "updated_at": "2026-01-19T05:27:32.377Z"
+      },
+      "id": 5
+    }
+  ],
+  "lineage": []
+}

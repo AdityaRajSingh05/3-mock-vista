@@ -1,0 +1,32 @@
+{
+    "quality": [
+        {
+            "id": "RULE-101",
+            "field": "vendor_code",
+            "score": "45%",
+            "status": "FAIL",
+            "detail": "Duplicate vendor entries (204 rows)."
+        },
+        {
+            "id": "RULE-102",
+            "field": "info_json.score",
+            "score": "45%",
+            "status": "FAIL",
+            "detail": "Value format mismatch in 12% of records."
+        },
+        {
+            "id": "RULE-103",
+            "field": "customer_id",
+            "score": "98%",
+            "status": "PASS",
+            "detail": "Unique constraint satisfied."
+        },
+        {
+            "id": "RULE-104",
+            "field": "creation_date",
+            "score": "100%",
+            "status": "PASS",
+            "detail": "No null values detected."
+        }
+    ]
+}
