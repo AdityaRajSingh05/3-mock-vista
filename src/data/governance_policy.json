@@ -1,31 +1,125 @@
 {
-    "governance_policy": [
-        {
-            "id": 1,
-            "dataset_id": 1,
-            "policy_type": "RETENTION",
-            "status": "ACTIVE",
-            "last_reviewed": "2025-11-20",
-            "description": "Raw lead PII retention (90 days)",
-            "created_at": "2026-01-05 20:27:18"
-        },
-        {
-            "id": 2,
-            "dataset_id": 2,
-            "policy_type": "MASKING",
-            "status": "ACTIVE",
-            "last_reviewed": "2025-10-15",
-            "description": "CRM PII Masking",
-            "created_at": "2026-01-05 20:27:18"
-        },
-        {
-            "id": 3,
-            "dataset_id": 4,
-            "policy_type": "RETENTION",
-            "status": "VIOLATED",
-            "last_reviewed": "2025-12-28",
-            "description": "Stale voucher records detected",
-            "created_at": "2026-01-05 20:27:18"
-        }
-    ]
+  "governance_policy": [
+    {
+      "id": 1,
+      "dataset_id": 1,
+      "policy_type": "RETENTION",
+      "status": "ACTIVE",
+      "last_reviewed": "2025-11-20",
+      "description": "Raw lead PII retention (90 days)",
+      "created_at": "2026-01-05 20:27:18"
+    },
+    {
+      "id": 2,
+      "dataset_id": 2,
+      "policy_type": "MASKING",
+      "status": "ACTIVE",
+      "last_reviewed": "2025-10-15",
+      "description": "CRM PII Masking",
+      "created_at": "2026-01-05 20:27:18"
+    },
+    {
+      "id": 3,
+      "dataset_id": 4,
+      "policy_type": "RETENTION",
+      "status": "VIOLATED",
+      "last_reviewed": "2025-12-28",
+      "description": "Stale voucher records detected",
+      "created_at": "2026-01-05 20:27:18"
+    },
+    {
+      "id": 6,
+      "dataset_id": 1,
+      "policy_type": "RETENTION",
+      "status": "ACTIVE",
+      "last_reviewed": "2026-01-21",
+      "description": "Fixed Retention Policy",
+      "created_at": "2026-01-21T19:20:08.765Z",
+      "retention_days": 45,
+      "masking_fields": []
+    },
+    {
+      "id": 7,
+      "dataset_id": 1,
+      "policy_type": "RETENTION",
+      "status": "ACTIVE",
+      "last_reviewed": "2026-01-21",
+      "description": "Data Retention",
+      "created_at": "2026-01-21T19:22:35.283Z",
+      "retention_days": 90,
+      "masking_fields": []
+    },
+    {
+      "id": 8,
+      "dataset_id": 1,
+      "policy_type": "RETENTION",
+      "status": "ACTIVE",
+      "last_reviewed": "2026-01-21",
+      "description": "Customer Data Policy",
+      "created_at": "2026-01-21T20:19:07.991Z",
+      "retention_days": 90,
+      "masking_fields": []
+    },
+    {
+      "id": 9,
+      "dataset_id": 3,
+      "policy_type": "RETENTION",
+      "status": "ACTIVE",
+      "last_reviewed": "2026-01-21",
+      "description": "Customer PII Protection",
+      "created_at": "2026-01-21T20:44:32.237Z",
+      "retention_days": 90,
+      "masking_fields": []
+    },
+    {
+      "id": 10,
+      "dataset_id": 10,
+      "policy_type": "RETENTION",
+      "status": "ACTIVE",
+      "last_reviewed": "2026-01-21",
+      "description": "Short-term Customer PII",
+      "created_at": "2026-01-21T21:35:04.274Z",
+      "retention_days": 7,
+      "masking_fields": []
+    },
+    {
+      "id": 11,
+      "dataset_id": 10,
+      "policy_type": "RETENTION",
+      "status": "ACTIVE",
+      "last_reviewed": "2026-01-21",
+      "description": "Standard Retention",
+      "created_at": "2026-01-21T21:38:21.447Z",
+      "retention_days": 90,
+      "masking_fields": []
+    },
+    {
+      "id": 12,
+      "dataset_id": 3,
+      "policy_type": "MASKING",
+      "status": "ACTIVE",
+      "last_reviewed": "2026-01-21",
+      "description": "Email/Phone Masking",
+      "created_at": "2026-01-21T22:01:12.171Z",
+      "retention_days": 90,
+      "masking_fields": [
+        "email",
+        "phone"
+      ]
+    },
+    {
+      "dataset_id": 5,
+      "policy_type": "MASKING",
+      "status": "ACTIVE",
+      "last_reviewed": "2026-01-22",
+      "description": "masking pii",
+      "created_at": "2026-01-22T01:53:47.811Z",
+      "retention_days": 90,
+      "masking_fields": [
+        "phone",
+        "email"
+      ],
+      "id": "13"
+    }
+  ]
 }

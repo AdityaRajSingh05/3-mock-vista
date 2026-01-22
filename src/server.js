@@ -250,7 +250,7 @@ const apiHandlers = {
     const datasets = db.datasets;
     const orgUnit = db.organization_unit;
 
-    const datasetId = parseInt(req.query.dataset_id); 
+    const datasetId = parseInt(req.query.dataset_id);
     console.log(datasetId)
 
     // Filter lineage entries for this dataset
@@ -278,7 +278,7 @@ const apiHandlers = {
 
     // Build nodes + edges for React Flow
     const nodes = [
-      ...upstream.map((u,index) => ({
+      ...upstream.map((u, index) => ({
         id: `up-${u.id}`,
         data: { label: u.name },
         position: { x: 0, y: 0 + (index * 100) },
@@ -288,7 +288,7 @@ const apiHandlers = {
         data: { label: datasets.find((d) => d.id === datasetId)?.name },
         position: { x: 250, y: 0 },
       },
-      ...downstream.map((d,index) => ({
+      ...downstream.map((d, index) => ({
         id: `down-${d.id}`,
         data: { label: d.name },
         position: { x: 500, y: 0 + (index * 100) },
@@ -334,7 +334,12 @@ server.use((req, res, next) => {
     const data = req.body;
     // Ensure the data has an 'id' (string, per createId)
     if (!data.id) {
-      data.id = String(dbMap[resource].get(resource).value().length + 1);
+      const collection = dbMap[resource].get(resource).value();
+      const maxId = collection.reduce((max, item) => {
+        const id = Number(item.id);
+        return isNaN(id) ? max : Math.max(max, id);
+      }, 0);
+      data.id = String(maxId + 1);
     }
     try {
       // Persist to the correct JSON file
@@ -351,17 +356,20 @@ server.use((req, res, next) => {
     try {
       // Update the resource in the correct JSON file
       const resourceData = dbMap[resource].get(resource);
-      const index = resourceData
-        .findIndex((item) => String(item.id) === String(id))
-        .value();
-      //const index = resourceData.findIndex({ id }).value();
+      const collection = resourceData.value(); // Get the actual array
+      const index = collection.findIndex((item) => String(item.id) === String(id));
+
       if (index === -1) {
         return res.status(404).jsonp({ error: `${resource} not found` });
       }
-      resourceData.splice(index, 1, { ...data, id }).write();
+
+      const existing = collection[index];
+      const updated = { ...existing, ...data, id }; // Merge existing with new data
+
+      resourceData.splice(index, 1, updated).write();
       // Update in-memory db
       db[resource] = dbMap[resource].get(resource).value();
-      return res.jsonp(data);
+      return res.jsonp(updated);
     } catch (e) {
       return res.status(500).jsonp({ error: "Failed to update data" });
     }
@@ -370,9 +378,8 @@ server.use((req, res, next) => {
     try {
       // Delete from the correct JSON file
       const resourceData = dbMap[resource].get(resource);
-      const index = resourceData
-        .findIndex((item) => String(item.id) === String(id))
-        .value();
+      const collection = resourceData.value();
+      const index = collection.findIndex((item) => String(item.id) === String(id));
       if (index === -1) {
         return res.status(404).jsonp({ error: `${resource} not found` });
       }
@@ -394,4 +401,3 @@ server.use(API_PREFIX, router);
 server.listen(3000, () => {
   console.log("JSON Server is running on port 3000");
 });
- 
