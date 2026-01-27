@@ -727,7 +727,7 @@
       "id": 25,
       "name": "connected_car_telemetry",
       "fqn": "ferrari.iot.vehicle_diagnostics",
-      "source_type": "PARQUET",
+      "source_type": "XML",
       "owner_unit_id": 9,
       "operator_id": 1,
       "classification": "INTERNAL",
