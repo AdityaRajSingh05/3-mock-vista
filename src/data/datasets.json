@@ -617,8 +617,12 @@
         "tags": {
           "stage": "refined",
           "domain": "supply_chain",
-          "upstreams": ["SAP_ERP"],
-          "downstreams": ["Demand_Planner"]
+          "upstreams": [
+            "SAP_ERP"
+          ],
+          "downstreams": [
+            "Demand_Planner"
+          ]
         },
         "validation_rules": {
           "part_number": [
@@ -652,8 +656,12 @@
         "tags": {
           "stage": "raw",
           "domain": "service",
-          "upstreams": ["Qualtrics_API"],
-          "downstreams": ["Executive_Dashboard"]
+          "upstreams": [
+            "Qualtrics_API"
+          ],
+          "downstreams": [
+            "Executive_Dashboard"
+          ]
         },
         "validation_rules": {
           "vin": [
@@ -689,8 +697,13 @@
         "tags": {
           "stage": "output",
           "domain": "finance",
-          "upstreams": ["General_Ledger", "Bank_Feed"],
-          "downstreams": ["Tax_Unit"]
+          "upstreams": [
+            "General_Ledger",
+            "Bank_Feed"
+          ],
+          "downstreams": [
+            "Tax_Unit"
+          ]
         },
         "validation_rules": {
           "transaction_id": [
@@ -724,8 +737,12 @@
         "tags": {
           "stage": "raw",
           "domain": "iot",
-          "upstreams": ["MQTT_Broker"],
-          "downstreams": ["Predictive_Maintenance_ML"]
+          "upstreams": [
+            "MQTT_Broker"
+          ],
+          "downstreams": [
+            "Predictive_Maintenance_ML"
+          ]
         },
         "validation_rules": {
           "timestamp": [
@@ -744,6 +761,50 @@
         "created_at": "2026-01-19T13:20:00.000Z",
         "updated_at": "2026-01-19T13:30:00.000Z"
       }
+    },
+    {
+      "name": "lambo_car",
+      "fqn": "ferrari.sales.lambo_car",
+      "source_type": "JSON",
+      "owner_unit_id": 1,
+      "operator_id": 1,
+      "classification": "CONFIDENTIAL",
+      "description": "it is lambo data",
+      "metadata": {
+        "description": "it is lambo data",
+        "tags": {
+          "domain": "sales",
+          "upstreams": [
+            "add"
+          ],
+          "downstreams": [
+            "down"
+          ]
+        },
+        "validation_rules": {
+          "email": [
+            {
+              "rule": "UNIQUE_CONSTRAINT",
+              "args": {}
+            }
+          ],
+          "phone": [
+            {
+              "rule": "NOT_NULL",
+              "args": {}
+            }
+          ]
+        },
+        "governance": {
+          "policy": "GDPR",
+          "retention_period": "3m 12d",
+          "is_masked": true
+        },
+        "version_id": 1,
+        "created_at": "2026-01-22T12:48:49.201Z",
+        "updated_at": "2026-01-22T12:48:49.201Z"
+      },
+      "id": "26"
     }
   ]
 }
