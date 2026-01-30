@@ -310,6 +310,18 @@ const apiHandlers = {
 
     res.json({ datasetId, upstream, downstream, nodes, edges });
   },
+  "audit-logs": (req, res) => {
+    const auditLogs = db["audit-logs"] || [];
+    res.json(auditLogs);
+  },
+  "system-audit-log": (req, res) => {
+    const systemLogs = db["system-audit-log"] || [];
+    res.json(systemLogs);
+  },
+  "compliance-reports": (req, res) => {
+    const reports = db["compliance-reports"] || [];
+    res.json(reports);
+  },
 };
 
 // Register custom routes with API prefix
@@ -323,6 +335,35 @@ Object.entries(apiHandlers).forEach(([path, handler]) => {
   }
   console.log(`Registered handler for: ${fullPath}`);
 });
+
+// Middleware to transform governance_policy responses
+server.use((req, res, next) => {
+  if (req.path === `${API_PREFIX}/governance_policy` && req.method === 'GET') {
+    const policies = db.governance_policy || [];
+
+    // Transform each policy to normalize field names
+    const transformedPolicies = policies.map(policy => {
+      const transformed = {
+        ...policy,
+        policyType: policy.policyType || policy.policy_type || policy.type || 'GENERAL',
+        status: (policy.status || 'ACTIVE').toUpperCase()
+      };
+
+      // Add datasets array if dataset_ids exists
+      if (policy.dataset_ids && Array.isArray(policy.dataset_ids)) {
+        transformed.datasets = policy.dataset_ids.map(id => ({ id }));
+      } else if (policy.dataset_id) {
+        transformed.datasets = [{ id: policy.dataset_id }];
+      }
+
+      return transformed;
+    });
+
+    return res.json(transformedPolicies);
+  }
+  next();
+});
+
 
 // Custom middleware to handle POST requests and write to correct file
 // Custom middleware to handle POST, PUT, and DELETE requests

@@ -1,0 +1,138 @@
+{
+    "system-audit-log": [
+        {
+            "id": "SYS-001",
+            "timestamp": "2026-01-29T10:00:00Z",
+            "event_type": "SYSTEM_START",
+            "severity": "INFO",
+            "component": "API_SERVER",
+            "description": "DataVista API server started successfully",
+            "details": {
+                "version": "1.0.0",
+                "port": 3000,
+                "environment": "production"
+            }
+        },
+        {
+            "id": "SYS-002",
+            "timestamp": "2026-01-29T10:05:30Z",
+            "event_type": "DATABASE_CONNECTION",
+            "severity": "INFO",
+            "component": "DATABASE",
+            "description": "Database connection pool initialized",
+            "details": {
+                "pool_size": 10,
+                "max_connections": 50,
+                "database": "datavista_prod"
+            }
+        },
+        {
+            "id": "SYS-003",
+            "timestamp": "2026-01-29T12:30:15Z",
+            "event_type": "BACKUP_COMPLETED",
+            "severity": "INFO",
+            "component": "BACKUP_SERVICE",
+            "description": "Scheduled database backup completed successfully",
+            "details": {
+                "backup_size": "1.2 GB",
+                "duration": "45 seconds",
+                "location": "/backups/2026-01-29-12-30.sql"
+            }
+        },
+        {
+            "id": "SYS-004",
+            "timestamp": "2026-01-29T14:15:00Z",
+            "event_type": "SECURITY_ALERT",
+            "severity": "WARNING",
+            "component": "SECURITY",
+            "description": "Multiple failed login attempts detected",
+            "details": {
+                "ip_address": "203.0.113.45",
+                "attempts": 5,
+                "username": "admin",
+                "action_taken": "IP temporarily blocked"
+            }
+        },
+        {
+            "id": "SYS-005",
+            "timestamp": "2026-01-29T15:00:00Z",
+            "event_type": "REPORT_GENERATION",
+            "severity": "INFO",
+            "component": "REPORTING_ENGINE",
+            "description": "Compliance report generation started",
+            "details": {
+                "report_id": "RPT-2026-Q1",
+                "report_type": "QUARTERLY_AUDIT",
+                "status": "PENDING"
+            }
+        },
+        {
+            "id": "SYS-006",
+            "timestamp": "2026-01-29T15:30:00Z",
+            "event_type": "REPORT_GENERATION",
+            "severity": "INFO",
+            "component": "REPORTING_ENGINE",
+            "description": "Compliance report generation completed",
+            "details": {
+                "report_id": "RPT-2026-Q1",
+                "report_type": "QUARTERLY_AUDIT",
+                "status": "COMPLETED",
+                "file_size": "2.4 MB"
+            }
+        },
+        {
+            "id": "SYS-007",
+            "timestamp": "2026-01-29T16:45:22Z",
+            "event_type": "POLICY_VIOLATION",
+            "severity": "CRITICAL",
+            "component": "GOVERNANCE_ENGINE",
+            "description": "Policy violation detected: Unauthorized data access",
+            "details": {
+                "policy_id": "P-2026-001",
+                "dataset_id": "101",
+                "user_id": 15,
+                "violation_type": "UNAUTHORIZED_ACCESS"
+            }
+        },
+        {
+            "id": "SYS-008",
+            "timestamp": "2026-01-29T17:00:00Z",
+            "event_type": "NOTIFICATION_SENT",
+            "severity": "INFO",
+            "component": "NOTIFICATION_SERVICE",
+            "description": "Violation notification sent to compliance officer",
+            "details": {
+                "recipient": "marco@ferrari.it",
+                "notification_type": "EMAIL",
+                "subject": "Policy Violation Alert: P-2026-001"
+            }
+        },
+        {
+            "id": "SYS-009",
+            "timestamp": "2026-01-29T18:30:00Z",
+            "event_type": "CACHE_CLEARED",
+            "severity": "INFO",
+            "component": "CACHE_SERVICE",
+            "description": "Application cache cleared for maintenance",
+            "details": {
+                "cache_type": "REDIS",
+                "keys_cleared": 1247,
+                "memory_freed": "128 MB"
+            }
+        },
+        {
+            "id": "SYS-010",
+            "timestamp": "2026-01-29T19:00:00Z",
+            "event_type": "PERFORMANCE_ALERT",
+            "severity": "WARNING",
+            "component": "MONITORING",
+            "description": "High API response time detected",
+            "details": {
+                "endpoint": "/api/v1/datasets",
+                "avg_response_time": "2.5s",
+                "threshold": "1.0s",
+                "recommendation": "Consider database indexing"
+            }
+        }
+    ]
+}

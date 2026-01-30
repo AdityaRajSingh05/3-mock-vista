@@ -1,0 +1,140 @@
+{
+    "compliance-reports": [
+        {
+            "id": "RPT-2026-Q1",
+            "name": "Q1 2026 Audit Report",
+            "report_type": "QUARTERLY_AUDIT",
+            "description": "Comprehensive audit report for Q1 2026 covering all governance policies and data access logs",
+            "status": "COMPLETED",
+            "generated_at": "2026-01-29T15:30:00Z",
+            "generated_by": {
+                "user_id": 2,
+                "user_name": "Marko SysAdmin",
+                "user_email": "marco@ferrari.it"
+            },
+            "file_format": "PDF",
+            "file_size": "2.4 MB",
+            "download_url": "/downloads/reports/RPT-2026-Q1.pdf",
+            "metadata": {
+                "total_policies": 15,
+                "total_violations": 3,
+                "datasets_covered": 42,
+                "period_start": "2026-01-01",
+                "period_end": "2026-03-31"
+            }
+        },
+        {
+            "id": "RPT-2026-001",
+            "name": "GDPR Compliance Report",
+            "report_type": "GDPR_COMPLIANCE",
+            "description": "GDPR compliance report detailing data processing activities and consent management",
+            "status": "COMPLETED",
+            "generated_at": "2026-01-28T10:00:00Z",
+            "generated_by": {
+                "user_id": 3,
+                "user_name": "Julia DataScientist",
+                "user_email": "julia@ferrari.it"
+            },
+            "file_format": "PDF",
+            "file_size": "1.8 MB",
+            "download_url": "/downloads/reports/RPT-2026-001.pdf",
+            "metadata": {
+                "total_policies": 8,
+                "total_violations": 0,
+                "datasets_covered": 25,
+                "period_start": "2026-01-01",
+                "period_end": "2026-01-28"
+            }
+        },
+        {
+            "id": "RPT-2026-002",
+            "name": "Data Access Audit",
+            "report_type": "ACCESS_AUDIT",
+            "description": "Detailed audit of all data access events and user activities",
+            "status": "COMPLETED",
+            "generated_at": "2026-01-27T14:30:00Z",
+            "generated_by": {
+                "user_id": 2,
+                "user_name": "Marko SysAdmin",
+                "user_email": "marco@ferrari.it"
+            },
+            "file_format": "CSV",
+            "file_size": "512 KB",
+            "download_url": "/downloads/reports/RPT-2026-002.csv",
+            "metadata": {
+                "total_access_events": 1547,
+                "unique_users": 23,
+                "datasets_accessed": 18,
+                "period_start": "2026-01-20",
+                "period_end": "2026-01-27"
+            }
+        },
+        {
+            "id": "RPT-2026-003",
+            "name": "Monthly Compliance Summary",
+            "report_type": "MONTHLY_SUMMARY",
+            "description": "Monthly summary of compliance status and policy adherence",
+            "status": "PENDING",
+            "generated_at": null,
+            "generated_by": {
+                "user_id": 2,
+                "user_name": "Marko SysAdmin",
+                "user_email": "marco@ferrari.it"
+            },
+            "file_format": "PDF",
+            "file_size": null,
+            "download_url": null,
+            "metadata": {
+                "estimated_completion": "2026-01-30T10:00:00Z",
+                "progress": 65,
+                "period_start": "2026-01-01",
+                "period_end": "2026-01-31"
+            }
+        },
+        {
+            "id": "RPT-2026-004",
+            "name": "Security Incident Report",
+            "report_type": "SECURITY_INCIDENT",
+            "description": "Report on security incidents and policy violations",
+            "status": "COMPLETED",
+            "generated_at": "2026-01-29T18:00:00Z",
+            "generated_by": {
+                "user_id": 2,
+                "user_name": "Marko SysAdmin",
+                "user_email": "marco@ferrari.it"
+            },
+            "file_format": "PDF",
+            "file_size": "890 KB",
+            "download_url": "/downloads/reports/RPT-2026-004.pdf",
+            "metadata": {
+                "total_incidents": 2,
+                "critical_incidents": 1,
+                "resolved_incidents": 1,
+                "period_start": "2026-01-01",
+                "period_end": "2026-01-29"
+            }
+        },
+        {
+            "id": "RPT-2026-005",
+            "name": "Data Quality Metrics",
+            "report_type": "QUALITY_METRICS",
+            "description": "Comprehensive data quality metrics and validation results",
+            "status": "PENDING",
+            "generated_at": null,
+            "generated_by": {
+                "user_id": 3,
+                "user_name": "Julia DataScientist",
+                "user_email": "julia@ferrari.it"
+            },
+            "file_format": "XLSX",
+            "file_size": null,
+            "download_url": null,
+            "metadata": {
+                "estimated_completion": "2026-01-30T16:00:00Z",
+                "progress": 30,
+                "period_start": "2026-01-01",
+                "period_end": "2026-01-29"
+            }
+        }
+    ]
+}

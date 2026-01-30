@@ -31,7 +31,7 @@
       "password": "julie@123",
       "first_name": "Julia",
       "last_name": "DataScientist",
-      "role": "data_steward",
+      "role": "system_admin",
       "status": "Active",
       "created_at": "2026-01-05 20:27:18",
       "updated_at": "2026-01-05 22:27:18"

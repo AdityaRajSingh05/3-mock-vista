@@ -120,6 +120,51 @@
         "email"
       ],
       "id": "13"
+    },
+    {
+      "name": "customer data Retention Policy",
+      "type": "RETENTION",
+      "description": "retention",
+      "dataset_ids": [
+        1
+      ],
+      "rules": "Data must be deleted after 90 days",
+      "retention_days": 90,
+      "status": "Active",
+      "created_date": "2026-01-28",
+      "id": "14"
+    },
+    {
+      "name": "Masking data",
+      "type": "MASKING",
+      "description": "",
+      "dataset_ids": [
+        5
+      ],
+      "status": "Active",
+      "created_date": "2026-01-28",
+      "masking_fields": [
+        "email",
+        "phone"
+      ],
+      "rules": "email, phone",
+      "id": "15"
+    },
+    {
+      "name": "policy for masking",
+      "type": "MASKING",
+      "description": "",
+      "dataset_ids": [
+        4
+      ],
+      "status": "Active",
+      "created_date": "2026-01-28",
+      "masking_fields": [
+        "email",
+        "phone"
+      ],
+      "rules": "email, phone",
+      "id": "16"
     }
   ]
 }

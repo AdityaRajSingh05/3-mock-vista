@@ -1,0 +1,199 @@
+{
+    "audit-logs": [
+        {
+            "id": "1",
+            "timestamp": "2026-01-29T14:30:00Z",
+            "user_id": 1,
+            "user_name": "Enzo Ferrari",
+            "user_email": "enzo@ferrari.it",
+            "action": "LOGIN",
+            "resource_type": "AUTH",
+            "resource_id": null,
+            "description": "User logged in successfully",
+            "ip_address": "192.168.1.100",
+            "status": "SUCCESS",
+            "before": null,
+            "after": null
+        },
+        {
+            "id": "2",
+            "timestamp": "2026-01-29T14:35:22Z",
+            "user_id": 1,
+            "user_name": "Enzo Ferrari",
+            "user_email": "enzo@ferrari.it",
+            "action": "CREATE",
+            "resource_type": "DATASET",
+            "resource_id": "101",
+            "description": "Registered new dataset: Customer PII Data",
+            "ip_address": "192.168.1.100",
+            "status": "SUCCESS",
+            "before": null,
+            "after": {
+                "id": "101",
+                "name": "Customer PII Data",
+                "classification": "SENSITIVE",
+                "masking_enabled": true,
+                "source_type": "PostgreSQL"
+            }
+        },
+        {
+            "id": "3",
+            "timestamp": "2026-01-29T15:12:45Z",
+            "user_id": 2,
+            "user_name": "Marko SysAdmin",
+            "user_email": "marco@ferrari.it",
+            "action": "CREATE",
+            "resource_type": "POLICY",
+            "resource_id": "P-2026-001",
+            "description": "Created new governance policy: GDPR Compliance",
+            "ip_address": "192.168.1.105",
+            "status": "SUCCESS",
+            "before": null,
+            "after": {
+                "id": "P-2026-001",
+                "name": "GDPR Compliance",
+                "policyType": "PRIVACY",
+                "status": "ACTIVE",
+                "datasets": [
+                    "101",
+                    "102"
+                ]
+            }
+        },
+        {
+            "id": "4",
+            "timestamp": "2026-01-29T15:45:10Z",
+            "user_id": 1,
+            "user_name": "Enzo Ferrari",
+            "user_email": "enzo@ferrari.it",
+            "action": "UPDATE",
+            "resource_type": "DATASET",
+            "resource_id": "101",
+            "description": "Updated dataset masking configuration",
+            "ip_address": "192.168.1.100",
+            "status": "SUCCESS",
+            "before": {
+                "masking_enabled": true,
+                "masking_rules": [
+                    "email",
+                    "phone"
+                ]
+            },
+            "after": {
+                "masking_enabled": true,
+                "masking_rules": [
+                    "email",
+                    "phone",
+                    "ssn",
+                    "credit_card"
+                ]
+            }
+        },
+        {
+            "id": "5",
+            "timestamp": "2026-01-29T16:20:33Z",
+            "user_id": 3,
+            "user_name": "Julia DataScientist",
+            "user_email": "julia@ferrari.it",
+            "action": "LOGIN",
+            "resource_type": "AUTH",
+            "resource_id": null,
+            "description": "User logged in successfully",
+            "ip_address": "192.168.1.110",
+            "status": "SUCCESS",
+            "before": null,
+            "after": null
+        },
+        {
+            "id": "6",
+            "timestamp": "2026-01-29T16:25:18Z",
+            "user_id": 3,
+            "user_name": "Julia DataScientist",
+            "user_email": "julia@ferrari.it",
+            "action": "VIEW",
+            "resource_type": "REPORT",
+            "resource_id": "RPT-2026-Q1",
+            "description": "Accessed compliance report: Q1 2026 Audit Report",
+            "ip_address": "192.168.1.110",
+            "status": "SUCCESS",
+            "before": null,
+            "after": null
+        },
+        {
+            "id": "7",
+            "timestamp": "2026-01-29T17:00:00Z",
+            "user_id": 2,
+            "user_name": "Marko SysAdmin",
+            "user_email": "marco@ferrari.it",
+            "action": "UPDATE",
+            "resource_type": "POLICY",
+            "resource_id": "P-2026-001",
+            "description": "Updated policy status to VIOLATED",
+            "ip_address": "192.168.1.105",
+            "status": "SUCCESS",
+            "before": {
+                "status": "ACTIVE",
+                "violation_count": 0
+            },
+            "after": {
+                "status": "VIOLATED",
+                "violation_count": 1,
+                "violation_reason": "Unauthorized access detected"
+            }
+        },
+        {
+            "id": "8",
+            "timestamp": "2026-01-29T17:30:45Z",
+            "user_id": 1,
+            "user_name": "Enzo Ferrari",
+            "user_email": "enzo@ferrari.it",
+            "action": "DELETE",
+            "resource_type": "DATASET",
+            "resource_id": "99",
+            "description": "Deleted deprecated dataset: Legacy Customer Data",
+            "ip_address": "192.168.1.100",
+            "status": "SUCCESS",
+            "before": {
+                "id": "99",
+                "name": "Legacy Customer Data",
+                "classification": "INTERNAL",
+                "status": "DEPRECATED"
+            },
+            "after": null
+        },
+        {
+            "id": "9",
+            "timestamp": "2026-01-29T18:15:22Z",
+            "user_id": 2,
+            "user_name": "Marko SysAdmin",
+            "user_email": "marco@ferrari.it",
+            "action": "EXPORT",
+            "resource_type": "REPORT",
+            "resource_id": "RPT-2026-Q1",
+            "description": "Exported compliance report to PDF",
+            "ip_address": "192.168.1.105",
+            "status": "SUCCESS",
+            "before": null,
+            "after": {
+                "format": "PDF",
+                "file_size": "2.4 MB",
+                "download_url": "/downloads/reports/RPT-2026-Q1.pdf"
+            }
+        },
+        {
+            "id": "10",
+            "timestamp": "2026-01-29T19:00:00Z",
+            "user_id": 3,
+            "user_name": "Julia DataScientist",
+            "user_email": "julia@ferrari.it",
+            "action": "LOGOUT",
+            "resource_type": "AUTH",
+            "resource_id": null,
+            "description": "User logged out",
+            "ip_address": "192.168.1.110",
+            "status": "SUCCESS",
+            "before": null,
+            "after": null
+        }
+    ]
+}

@@ -805,6 +805,44 @@
         "updated_at": "2026-01-22T12:48:49.201Z"
       },
       "id": "26"
+    },
+    {
+      "name": "entry data",
+      "fqn": "ferrari.sales.entry data",
+      "source_type": "CSV",
+      "owner_unit_id": 1,
+      "operator_id": 1,
+      "classification": "INTERNAL",
+      "description": "",
+      "metadata": {
+        "description": "",
+        "tags": {
+          "domain": "sales",
+          "upstreams": [
+            "crm"
+          ],
+          "downstreams": [
+            "promotions"
+          ]
+        },
+        "validation_rules": {
+          "Mobile Number": [
+            {
+              "rule": "UNIQUE_CONSTRAINT",
+              "args": {}
+            }
+          ]
+        },
+        "governance": {
+          "policy": "GDPR",
+          "retention_period": "3m 0d",
+          "is_masked": true
+        },
+        "version_id": 1,
+        "created_at": "2026-01-28T14:50:07.895Z",
+        "updated_at": "2026-01-28T14:50:07.895Z"
+      },
+      "id": "27"
     }
   ]
 }
